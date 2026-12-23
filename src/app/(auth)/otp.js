@@ -1,14 +1,15 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect } from "react";
-import { webAppBaseURL } from "../../utils/baseUrl";
+import { getWebAppBaseURL } from "../../utils/baseUrl";
 
 const buildWebAppUrl = ({
   email,
   password,
   userRole,
   reg_no,
-  device_token
+  device_token,
+  webAppBaseURL
 }) => {
  
 
@@ -48,12 +49,14 @@ const Otp = () => {
 
   useEffect(() => {
     const openWebApp = async () => {
+      const webAppBaseURL = await getWebAppBaseURL();
       const webUrl = buildWebAppUrl({
         email,
         password,
         userRole,
         reg_no,
-        device_token
+        device_token,
+        webAppBaseURL
       });
 
       console.log("OTP webUrl:", webUrl);

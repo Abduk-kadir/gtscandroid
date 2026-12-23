@@ -1,0 +1,105 @@
+{
+  "project_info": {
+    "project_number": "609482800144",
+    "project_id": "demoprojectabdul",
+    "storage_bucket": "demoprojectabdul.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:609482800144:android:0385ed54c8fb2fc579de95",
+        "android_client_info": {
+          "package_name": "com.armanpathan.gtscmobileapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-S_sJMxQLIkljB1AA9__e5YsPvK4u8FA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:609482800144:android:4f849b568571aeca79de95",
+        "android_client_info": {
+          "package_name": "com.armanpathan.gtscmobileapp2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-S_sJMxQLIkljB1AA9__e5YsPvK4u8FA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:609482800144:android:0fe0917ae510eae179de95",
+        "android_client_info": {
+          "package_name": "com.banao.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-S_sJMxQLIkljB1AA9__e5YsPvK4u8FA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:609482800144:android:f94f45c41d52a15879de95",
+        "android_client_info": {
+          "package_name": "com.ddserp.gsandroid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-S_sJMxQLIkljB1AA9__e5YsPvK4u8FA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:609482800144:android:09ecd522fbec25c179de95",
+        "android_client_info": {
+          "package_name": "com.gsinternational"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-S_sJMxQLIkljB1AA9__e5YsPvK4u8FA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

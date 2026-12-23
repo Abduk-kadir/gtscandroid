@@ -3,7 +3,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 import axios from "axios";
 
-import baseURL from "../../../utils/baseUrl";
+import { getApiBaseURL } from "../../../utils/baseUrl";
 
 const initialState = {
 
@@ -38,7 +38,8 @@ export const enterEmailAction = createAsyncThunk(
       //console.log('usertype in email slice  is:',account_type)
       //console.log('device_token in email slice is:',device_token)
       
-      let {data}=await axios.post(`${baseURL}/api/staff/login`,{email:username,password:password,fcmToken:device_token})
+      const apiBaseURL = await getApiBaseURL();
+      let {data}=await axios.post(`${apiBaseURL}/api/staff/login`,{email:username,password:password,fcmToken:device_token})
       
      
       //console.log("successfully login :", data);
@@ -69,7 +70,8 @@ export const emailVerifyAction = createAsyncThunk(
 
       console.log("verify otp action is called");
 
-      const { data } = await axios.post(`${baseURL}/api/verifyuser`, {
+      const apiBaseURL = await getApiBaseURL();
+      const { data } = await axios.post(`${apiBaseURL}/api/verifyuser`, {
 
         email,
 

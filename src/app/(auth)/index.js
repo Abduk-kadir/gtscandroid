@@ -19,7 +19,7 @@ import {
 import Loader from "../../components/loader";
 import ToastMessage from '../../components/toastmessage';
 import { registerForPushNotificationsAsync } from "../../services/notification";
-import baseURL from "../../utils/baseUrl";
+import { getApiBaseURL } from "../../utils/baseUrl";
 
 
 const COLORS = {
@@ -146,8 +146,9 @@ const Email = () => {
       
       try{
         setLoading(true);
+      const apiBaseURL = await getApiBaseURL();
       const permanentRes = await axios.get(
-        `${baseURL}/api/parmanent-personal-information/email/${email}`
+        `${apiBaseURL}/api/parmanent-personal-information/email/${email}/password/${password}`
       );
       let permanentRecords = permanentRes.data?.data ?? [];
       handleLoginSuccess(permanentRecords)
@@ -172,7 +173,8 @@ const Email = () => {
     try {
       setLoading(true);
       console.log("calling staff login API...");
-      const { data } = await axios.post(`${baseURL}/api/staff/login`, {
+      const apiBaseURL = await getApiBaseURL();
+      const { data } = await axios.post(`${apiBaseURL}/api/staff/login`, {
         email,
         password,
         fcmToken: device_token,
@@ -337,22 +339,25 @@ const Email = () => {
             <Text style={styles.label}>Login As</Text>
             <View style={styles.roleRow}>
               <TouchableOpacity
-                style={styles.roleButton}
+                style={[
+                  styles.roleButton,
+                  userRole === "Parent" && styles.roleButtonActive,
+                ]}
                 onPress={() => setUserRole("Parent")}
                 activeOpacity={0.85}
               >
-                {userRole === "Parent" && (
-                  <LinearGradient
-                    colors={["#005ecb", "#007aff"]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={StyleSheet.absoluteFillObject}
-                  />
-                )}
+                <View
+                  style={[
+                    styles.roleRadioOuter,
+                    userRole === "Parent" && styles.roleRadioOuterActive,
+                  ]}
+                >
+                  {userRole === "Parent" && <View style={styles.roleRadioInner} />}
+                </View>
                 <Ionicons
                   name="people-outline"
                   size={22}
-                  color={userRole === "Parent" ? "#ffffff" : COLORS.roleInactiveText}
+                  color={userRole === "Parent" ? COLORS.accent : COLORS.roleInactiveText}
                 />
                 <Text
                   style={[
@@ -365,22 +370,25 @@ const Email = () => {
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={styles.roleButton}
+                style={[
+                  styles.roleButton,
+                  userRole === "Teacher" && styles.roleButtonActive,
+                ]}
                 onPress={() => setUserRole("Teacher")}
                 activeOpacity={0.85}
               >
-                {userRole === "Teacher" && (
-                  <LinearGradient
-                    colors={["#005ecb", "#007aff"]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={StyleSheet.absoluteFillObject}
-                  />
-                )}
+                <View
+                  style={[
+                    styles.roleRadioOuter,
+                    userRole === "Teacher" && styles.roleRadioOuterActive,
+                  ]}
+                >
+                  {userRole === "Teacher" && <View style={styles.roleRadioInner} />}
+                </View>
                 <Ionicons
                   name="easel-outline"
                   size={22}
-                  color={userRole === "Teacher" ? "#ffffff" : COLORS.roleInactiveText}
+                  color={userRole === "Teacher" ? COLORS.accent : COLORS.roleInactiveText}
                 />
                 <Text
                   style={[
@@ -916,13 +924,36 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.roleBg,
     overflow: "hidden",
   },
+  roleButtonActive: {
+    borderColor: COLORS.accent,
+    borderWidth: 2,
+    backgroundColor: "#e8f2ff",
+  },
+  roleRadioOuter: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: COLORS.roleBorder,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  roleRadioOuterActive: {
+    borderColor: COLORS.accent,
+  },
+  roleRadioInner: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: COLORS.accent,
+  },
   roleText: {
     fontSize: 16,
     fontWeight: "600",
     color: COLORS.roleInactiveText,
   },
   roleTextActive: {
-    color: "#ffffff",
+    color: COLORS.accent,
     fontWeight: "700",
   },
   errorBox: {

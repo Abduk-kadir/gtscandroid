@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "gtscmobileapp",
+    "name": "Jhulelal Trust School",
     "slug": "gtscmobileapp",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -18,7 +18,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.armanpathan.gtscmobileapp"
+      "package": "com.armanpathan.gtscmobileapp2",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "output": "static",
